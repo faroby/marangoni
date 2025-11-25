@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Art / Fashion / Agencies Image Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 700px;
+      width: 100%;
+      padding: 24px 28px;
+      background: #181818;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid #333;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    p {
+      font-size: 13px;
+      margin: 0 0 16px;
+      color: #ccc;
+      line-height: 1.4;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid #444;
+      background: #111;
+      color: #f5f5f5;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"]::placeholder {
+      color: #777;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      background: #e3ff4a;
+      color: #111;
+      white-space: nowrap;
+    }
+    button:hover {
+      filter: brightness(1.06);
+    }
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 6px;
+    }
+    .sites {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #777;
+      max-height: 130px;
+      overflow: auto;
+      border-top: 1px solid #333;
+      padding-top: 10px;
+      line-height: 1.35;
+    }
+    .sites strong {
+      color: #bbb;
+    }
+    a {
+      color: #9fd4ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Art / Fashion / Agencies – Google Images search</h1>
+    <p>
+      Scrivi una parola chiave (es. <em>railway tracks</em>, <em>abandoned
+      rails</em>, <em>models on tracks</em>) e clicca
+      <strong>Search images</strong>. Si aprirà Google Immagini con la query
+      limitata ai siti della tua lista.
+    </p>
+
+    <form id="searchForm">
+      <div class="input-row">
+        <input
+          type="text"
+          id="keyword"
+          placeholder="Parola chiave (puoi lasciare vuoto per vedere tutto)"
+          autocomplete="off"
+        />
+        <button type="submit">Search images</button>
+      </div>
+      <div class="hint">
+        Verrà usata una query del tipo:<br />
+        <code>KEYWORD (site:loosejoints.biz OR site:mackbooks.co.uk OR ...)</code>
+      </div>
+    </form>
+
+    <div class="sites">
+      <strong>Siti inclusi:</strong><br />
+      Publishing houses, art galleries, bookshops & museums in Paris, talent
+      agencies, fashion / art / design magazines, Instagram pages (magazines &
+      bookshops).
+    </div>
+  </div>
+
+  <script>
+    // Tutti i siti, in forma di query Google, come da tua lista
+    const SITES_SUFFIX = `(site:loosejoints.biz OR 
+site:mackbooks.co.uk OR 
+site:editionpatrickfrey.com OR 
+site:artpapereditions.org OR 
+site:neroeditions.com OR 
+site:nieves.ch OR 
+site:witty-books.com OR 
+site:rvb-books.com OR 
+site:lars-mueller-publishers.com OR 
+site:artbasel.com OR 
+site:frieze.com OR 
+site:artissima.art OR 
+site:instagram.com/ofrparis OR 
+site:instagram.com/librairieyvonlambert OR 
+site:instagram.com/delpireandco OR 
+site:instagram.com/librairiesanstitre OR 
+site:instagram.com/cahiercentral OR 
+site:instagram.com/bonjourjacob_ OR 
+site:pinaultcollection.com OR 
+site:palaisdetokyo.com OR 
+site:mep-fr.org OR 
+site:le-bal.fr OR 
+site:jeudepaume.org OR 
+site:fondationlouisvuitton.fr OR 
+site:fondationcartier.com OR 
+site:artandcommerce.com OR 
+site:artpartner.com OR 
+site:minititle.com OR 
+site:talent.maworldgroup.com OR 
+site:dobedorepresents.com OR 
+site:mapltd.com OR 
+site:webberrepresents.com OR 
+site:rep-ltd.com OR 
+site:artistry-global.com OR 
+site:totalworld.us OR 
+site:concreterep.com OR 
+site:secondname.agency OR 
+site:driverepresents.com OR 
+site:industryart.com OR 
+site:instagram.com/double_magazine OR 
+site:instagram.com/selfservicemagazine OR 
+site:instagram.com/anothermagazine OR 
+site:instagram.com/dazed OR 
+site:instagram.com/purplefashionmagazine OR 
+site:instagram.com/thepopmag OR 
+site:instagram.com/thehommeplusmag OR 
+site:instagram.com/thefacemagazine OR 
+site:instagram.com/marfajournal OR 
+site:instagram.com/reeditionmag OR 
+site:instagram.com/beautypapersmag OR 
+site:instagram.com/systemmagazine OR 
+site:instagram.com/i_d OR 
+site:instagram.com/revuemagazine_ OR 
+site:instagram.com/the_gentlewoman OR 
+site:instagram.com/manfantastic OR 
+site:instagram.com/holidaymagazine OR 
+site:instagram.com/buffalozine OR 
+site:instagram.com/novembreglobal OR 
+site:instagram.com/modernmattermagazine OR 
+site:instagram.com/documentjournal OR 
+site:instagram.com/middleplanemagazine OR 
+site:instagram.com/ssawmag OR 
+site:elephant.art OR 
+site:flash---art.com OR 
+site:moussemagazine.it OR 
+site:kaleidoscope-press.com OR 
+site:curamagazine.com OR 
+site:frieze.com/editorial OR 
+site:spikeartmagazine.com OR 
+site:gagosian.com OR 
+site:instagram.com/macguffinmagazine OR 
+site:instagram.com/pinupmagazine OR 
+site:instagram.com/tools_magazine_ OR 
+site:instagram.com/apartamentomagazine OR 
+site:instagram.com/capsule.global)`;
+
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("keyword");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const kw = input.value.trim();
+      let query = "";
+
+      if (kw) {
+        query = kw + " " + SITES_SUFFIX;
+      } else {
+        query = SITES_SUFFIX;
+      }
+
+      const url =
+        "https://www.google.com/search?tbm=isch&q=" +
+        encodeURIComponent(query);
+
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
